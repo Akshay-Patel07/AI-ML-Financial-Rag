@@ -1,0 +1,92 @@
+[
+  {
+    "chunk_id": "earnings_summary::0",
+    "source": "earnings_summary.md",
+    "heading": "Financial Highlights",
+    "text": "Total revenue for the quarter was $142.3 million, up 18% year-over-year. Gross margin expanded to 71.2%, compared to 68.5% in the prior-year quarter, driven primarily by efficiency gains in our cloud infrastructure costs and a higher mix of subscription revenue versus professional services revenue."
+  },
+  {
+    "chunk_id": "earnings_summary::1",
+    "source": "earnings_summary.md",
+    "heading": "Guidance",
+    "text": "Management raised full-year revenue guidance to a range of $560-575 million, up from the prior range of $545-560 million. The company expects gross margin to remain in the 70-72% range for the remainder of the fiscal year."
+  },
+  {
+    "chunk_id": "earnings_summary::2",
+    "source": "earnings_summary.md",
+    "heading": "Segment Performance",
+    "text": "The Enterprise Data Solutions segment grew 24% year-over-year and now represents 61% of total revenue. The Agentic AI Platform segment, launched eighteen months ago, grew 95% year-over-year off a smaller base and represents 14% of total revenue, up from 9% in the prior-year quarter."
+  },
+  {
+    "chunk_id": "earnings_summary::3",
+    "source": "earnings_summary.md",
+    "heading": "Customer Metrics",
+    "text": "Net revenue retention was 118%, indicating that the existing customer base is expanding its spend with the company over time. The company added 47 net new enterprise logos during the quarter, bringing the total enterprise customer count to 612."
+  },
+  {
+    "chunk_id": "earnings_summary::4",
+    "source": "earnings_summary.md",
+    "heading": "Management Commentary",
+    "text": "Leadership cited continued investment in agentic AI tooling for internal engineering teams as a driver of both margin expansion and product velocity, noting that internal adoption of AI-assisted development workflows reduced average feature cycle time by approximately 22% over the past two quarters."
+  },
+  {
+    "chunk_id": "nasdaq_compliance_memo::0",
+    "source": "nasdaq_compliance_memo.md",
+    "heading": "Minimum Bid Price",
+    "text": "Nasdaq Listing Rule 5450(a)(1) requires companies listed on the Global Select Market to maintain a minimum closing bid price of $1.00 per share. A company that trades below this threshold for 30 consecutive business days receives a deficiency notice and has 180 calendar days to regain compliance."
+  },
+  {
+    "chunk_id": "nasdaq_compliance_memo::1",
+    "source": "nasdaq_compliance_memo.md",
+    "heading": "Market Value of Listed Securities",
+    "text": "Companies must maintain a minimum market value of publicly held shares (MVPHS) of $5 million under the Global Market tier, or $15 million under the Global Select Market tier, depending on the specific listing standard relied upon."
+  },
+  {
+    "chunk_id": "nasdaq_compliance_memo::2",
+    "source": "nasdaq_compliance_memo.md",
+    "heading": "Corporate Governance Requirements",
+    "text": "Listed companies must maintain a majority-independent board of directors, an independent audit committee of at least three members, and adopt a formal code of conduct applicable to all directors, officers, and employees. Audit committee members must each be \"financially literate\" as defined under Nasdaq governance rules."
+  },
+  {
+    "chunk_id": "nasdaq_compliance_memo::3",
+    "source": "nasdaq_compliance_memo.md",
+    "heading": "Quarterly Reporting Obligations",
+    "text": "Companies must timely file all required periodic reports with the SEC, including Forms 10-Q and 10-K. Late filings may trigger a separate deficiency process distinct from the bid price and market value requirements described above."
+  },
+  {
+    "chunk_id": "nasdaq_compliance_memo::4",
+    "source": "nasdaq_compliance_memo.md",
+    "heading": "Remediation Process",
+    "text": "Upon receiving a deficiency notification, a company may submit a compliance plan to the Nasdaq Listing Qualifications Department. Approved plans typically grant an extended monitoring period, while companies exhausting available cure periods face potential delisting and a right to request a hearing before a Nasdaq Hearings Panel."
+  },
+  {
+    "chunk_id": "risk_factors::0",
+    "source": "risk_factors.md",
+    "heading": "Market Risk",
+    "text": "Our revenue is concentrated among a small number of enterprise clients in the financial services sector. The loss of any single top-five client could reduce annual recurring revenue by an estimated 12-15%. We do not currently hedge against client concentration risk through contractual minimum terms longer than 12 months."
+  },
+  {
+    "chunk_id": "risk_factors::1",
+    "source": "risk_factors.md",
+    "heading": "Interest Rate Exposure",
+    "text": "A significant portion of our outstanding debt carries a variable interest rate tied to SOFR. A 100 basis point increase in SOFR would increase our annual interest expense by approximately $2.4 million based on debt levels as of the most recent fiscal year end."
+  },
+  {
+    "chunk_id": "risk_factors::2",
+    "source": "risk_factors.md",
+    "heading": "Regulatory Risk",
+    "text": "We operate in jurisdictions subject to evolving data privacy and financial services regulation, including GDPR in the European Union and state-level privacy statutes in the United States. Non-compliance could result in fines of up to 4% of global annual revenue under GDPR."
+  },
+  {
+    "chunk_id": "risk_factors::3",
+    "source": "risk_factors.md",
+    "heading": "Cybersecurity Risk",
+    "text": "We process sensitive financial data on behalf of our clients. A material data breach could result in regulatory penalties, client attrition, and reputational harm. We maintain cyber insurance coverage of up to $25 million per incident, which may not be sufficient to cover all potential losses."
+  },
+  {
+    "chunk_id": "risk_factors::4",
+    "source": "risk_factors.md",
+    "heading": "Liquidity Risk",
+    "text": "As of fiscal year end, the company held $48 million in cash and cash equivalents against $35 million in current liabilities, representing a current ratio of approximately 1.37. Management believes existing cash balances are sufficient to fund operations for at least the next 12 months."
+  }
+]
