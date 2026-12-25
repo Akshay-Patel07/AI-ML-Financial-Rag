@@ -8,13 +8,12 @@ Run with:
     uvicorn app.main:app --reload
 Then open http://127.0.0.1:8000/docs for interactive Swagger UI.
 """
-import os
 from collections import Counter
 from fastapi import FastAPI
 from pydantic import BaseModel
 
 from app.retrieval import HybridRetriever
-from app.generate import generate_extractive_answer, generate_llm_answer
+from app.generate import generate_extractive_answer, generate_llm_answer, llm_configured
 
 app = FastAPI(
     title="Financial Document Q&A (Hybrid RAG)",
@@ -43,7 +42,7 @@ class AskResponse(BaseModel):
 def ask(req: AskRequest):
     chunks = retriever.retrieve(req.question, top_k=req.top_k)
 
-    if os.environ.get("ANTHROPIC_API_KEY"):
+    if llm_configured():
         result = generate_llm_answer(req.question, chunks)
     else:
         result = generate_extractive_answer(req.question, chunks)

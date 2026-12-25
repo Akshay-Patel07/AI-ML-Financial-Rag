@@ -4,8 +4,8 @@ Hybrid retrieval engine: TF-IDF cosine similarity (stands in for dense
 embedding search) fused with BM25 (sparse keyword search) via Reciprocal
 Rank Fusion. This mirrors Phase 2 of the full RAG project guide.
 
-Swap-in note for production: replace TfidfRetriever with OpenAI
-text-embedding-3-small + a real vector store (Chroma/Qdrant). The fusion
+Swap-in note for production: replace TfidfRetriever with free local
+embeddings (BAAI/bge-small-en-v1.5 via sentence-transformers) + a real vector store (Chroma/Qdrant). The fusion
 and API layers below don't need to change.
 """
 import json

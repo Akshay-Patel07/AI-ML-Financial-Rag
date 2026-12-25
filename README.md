@@ -2,7 +2,7 @@
 
 A FastAPI service that answers questions over financial documents. It retrieves context with hybrid search (BM25 keyword ranking fused with TF-IDF similarity through Reciprocal Rank Fusion) and returns answers in which every sentence is tied to a numbered source chunk.
 
-The demo runs with no API key. When `ANTHROPIC_API_KEY` is set, the same pipeline uses Claude to write the answer under a strict grounding prompt.
+The demo runs with no API key. Turn on a free LLM (Groq's free tier or a local Ollama model) and the same pipeline writes the answer under a strict grounding prompt. No paid model and no key is stored in the repo.
 
 ## Why hybrid retrieval
 
@@ -24,7 +24,7 @@ HybridRetriever (app/retrieval.py)
       ▼
 Answer generation (app/generate.py)
   ├─ default: extractive, best-matching sentences tagged [n]
-  └─ with ANTHROPIC_API_KEY: LLM answer, context-only prompt, cites [n],
+  └─ with a free LLM (Groq or Ollama): context-only prompt, cites [n],
      says so when the context is insufficient
       │
       ▼
@@ -45,12 +45,27 @@ curl -X POST http://127.0.0.1:8000/ask \
   -d '{"question": "What is the minimum bid price requirement for Nasdaq listing?"}'
 ```
 
+### Optional: free LLM answers
+
+```bash
+# .env.example lists every setting; export them in your shell (never commit a key)
+
+# Option A: Groq free tier (key from console.groq.com, kept in your shell only)
+export GROQ_API_KEY=...            # model: llama-3.1-8b-instant
+
+# Option B: fully local, no key at all
+ollama pull llama3.2
+export LLM_PROVIDER=ollama
+```
+
+`LLM_MODEL` overrides the default model for either provider (for example `llama-3.3-70b-versatile` on Groq or `qwen2.5:7b` on Ollama).
+
 The response contains the answer, its citations (source file, section heading, chunk ID), the retrieved chunks with their fused scores, and a `grounded` flag that is `false` when the documents do not support an answer.
 
 ## Design decisions
 
 - **Structure-aware chunking:** documents are split on section headings rather than fixed character windows, so each chunk is one coherent unit (one risk factor, one compliance requirement).
-- **TF-IDF as the dense stand-in:** it keeps the demo free of external services and API cost. Real embeddings (for example `text-embedding-3-small` or Bedrock Titan) replace one method, `HybridRetriever._dense_rank`; the fusion and API layers do not change.
+- **TF-IDF as the dense stand-in:** it keeps the demo free of external services and API cost. Free open embeddings (for example `BAAI/bge-small-en-v1.5` or `sentence-transformers/all-MiniLM-L6-v2` from Hugging Face, run locally) replace one method, `HybridRetriever._dense_rank`; the fusion and API layers do not change.
 - **Extractive answers by default:** the default path only returns sentences that exist in the sources, so it cannot state anything the documents do not contain.
 - **Explicit "not enough information" path:** when no retrieved sentence matches the question, the API says so instead of guessing.
 
@@ -73,11 +88,11 @@ The response contains the answer, its citations (source file, section heading, c
 
 ## Roadmap
 
-- Replace TF-IDF with real embeddings and a vector store (Chroma or Qdrant).
+- Replace TF-IDF with free local embeddings (bge-small) and a vector store (Chroma or Qdrant).
 - Add a retrieval evaluation set (recall@k, MRR) and answer-faithfulness checks.
 - Add unit tests and a GitHub Actions workflow.
 - Ingest real public filings (for example SEC EDGAR) on a schedule.
 
 ## Tech stack
 
-Python, FastAPI, Pydantic, scikit-learn, rank_bm25, Anthropic SDK
+Python, FastAPI, Pydantic, scikit-learn, rank_bm25, httpx, Groq / Ollama (free, OpenAI-compatible API)
