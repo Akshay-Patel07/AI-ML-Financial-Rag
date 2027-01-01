@@ -1,6 +1,15 @@
+# API (app/)
 fastapi==0.115.6
 uvicorn[standard]==0.32.1
 scikit-learn==1.5.2
 rank_bm25==0.2.2
 pydantic==2.9.2
 httpx==0.28.1
+
+# Ingestion and vector index (rag_ingest/)
+qdrant-client>=1.12,<2
+fastembed>=0.5,<1
+pypdf>=5,<8
+pypdfium2>=4.30
+openpyxl>=3.1,<4
+pytesseract>=0.3.10   # optional: OCR for scanned pages, also needs the Tesseract program

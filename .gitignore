@@ -2,3 +2,12 @@
 __pycache__/
 *.pyc
 .venv/
+
+# ingestion outputs (rebuilt by `python -m rag_ingest.pipeline`)
+data/qdrant/
+data/manifest.json
+data/ingest_report.json
+data/raw/*
+!data/raw/SOURCES.md
+.pytest_cache/
+data/qdrant_server/

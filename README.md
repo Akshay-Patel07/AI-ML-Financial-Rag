@@ -62,6 +62,44 @@ export LLM_PROVIDER=ollama
 
 The response contains the answer, its citations (source file, section heading, chunk ID), the retrieved chunks with their fused scores, and a `grounded` flag that is `false` when the documents do not support an answer.
 
+## Ingestion and vector index (`rag_ingest/`)
+
+The next stage of the project replaces the Markdown-only loader with a pipeline that indexes
+real public documents in a vector database. Run steps are in [docs/RUN_GUIDE.md](docs/RUN_GUIDE.md).
+
+```
+data/raw/ (PDF, XLSX, MD, TXT)
+   │  extractor.py    PDF text per page; scanned pages go to OCR (ocr_handler.py, Tesseract)
+   │                  Excel rows written as "header: value" pairs; Markdown split on headings
+   ▼
+chunker.py            ~400-token chunks, 60-token overlap, never across sections or tables,
+   │                  keeps pages or row ranges for citations
+   ▼
+embedder.py           BAAI/bge-small-en-v1.5 via fastembed (free, CPU, no API key)
+   ▼
+vector_store.py       Qdrant, embedded or server; stable point IDs, payload with citation metadata
+   ▲
+pipeline.py           content-hash manifest: unchanged files skipped, changed files replaced,
+                      deleted files removed; per-file errors reported, not fatal
+```
+
+```bash
+pip install -r requirements-dev.txt
+python -m rag_ingest.pipeline -v
+python -m rag_ingest.search "minimum capital to risk-weighted assets ratio"
+```
+
+Design choices:
+
+- **Embedded Qdrant first:** no server to run while developing; the same code talks to a
+  Qdrant server by setting `QDRANT_URL` (see `docker-compose.yml`).
+- **Title and section in the embedded text:** a chunk such as "The limit is 5%" is embedded
+  with the document and section it belongs to, so it can still be found.
+- **Idempotent by design:** point IDs come from the file's SHA-256 and the chunk's position,
+  so a re-run overwrites rather than duplicates.
+- **Tested offline:** the 14 tests and CI use a hashed bag-of-words embedder and embedded
+  Qdrant, so they need no model download or network.
+
 ## Design decisions
 
 - **Structure-aware chunking:** documents are split on section headings rather than fixed character windows, so each chunk is one coherent unit (one risk factor, one compliance requirement).
@@ -76,7 +114,10 @@ The response contains the answer, its citations (source file, section heading, c
 ## Project layout
 
 ```
-├── ingest.py            # chunking and indexing
+├── ingest.py            # original Markdown chunker for the demo API
+├── rag_ingest/          # ingestion pipeline: extract, chunk, embed, index in Qdrant
+├── tests/               # pytest suite for the pipeline
+├── docs/RUN_GUIDE.md    # how to build and check the index
 ├── app/
 │   ├── retrieval.py     # hybrid search and RRF fusion
 │   ├── generate.py      # grounded answer generation (extractive and LLM)
@@ -95,4 +136,4 @@ The response contains the answer, its citations (source file, section heading, c
 
 ## Tech stack
 
-Python, FastAPI, Pydantic, scikit-learn, rank_bm25, httpx, Groq / Ollama (free, OpenAI-compatible API)
+Python, FastAPI, Pydantic, scikit-learn, rank_bm25, httpx, Groq / Ollama (free, OpenAI-compatible API), Qdrant, fastembed (BGE embeddings), pypdf, openpyxl, Tesseract OCR
